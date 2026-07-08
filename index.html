@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ManoLibera — Manodopera condivisa tra aziende</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --graphite:#1B1C1E;
+    --steel:#333B44;
+    --paper:#EDEAE1;
+    --paper-dim:#DDD8CC;
+    --yellow:#F2A900;
+    --rust:#B23A21;
+    --line:#4A525C;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--graphite);
+    color:var(--paper);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    line-height:1.05;
+  }
+  .mono{
+    font-family:'IBM Plex Mono',monospace;
+    letter-spacing:0.03em;
+  }
+  a{color:inherit;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
+
+  /* HEADER */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(27,28,30,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 28px;max-width:1120px;margin:0 auto;
+  }
+  .logo{
+    font-family:'Oswald',sans-serif;font-weight:700;font-size:1.3rem;
+    text-transform:uppercase;letter-spacing:0.02em;
+  }
+  .logo span{color:var(--yellow);}
+  .nav-links{display:flex;gap:28px;list-style:none;}
+  .nav-links a{
+    font-size:0.85rem;text-transform:uppercase;letter-spacing:0.06em;
+    font-family:'IBM Plex Mono',monospace;font-weight:500;
+    color:var(--paper-dim);text-decoration:none;
+    border-bottom:2px solid transparent;padding-bottom:4px;
+    transition:border-color .2s, color .2s;
+  }
+  .nav-links a:hover{border-color:var(--yellow);color:var(--paper);}
+  @media(max-width:640px){.nav-links{display:none;}}
+
+  /* HERO */
+  .hero{
+    padding:100px 0 90px;
+    position:relative;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:60px;align-items:center;
+  }
+  @media(max-width:880px){.hero-grid{grid-template-columns:1fr;gap:56px;}}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'IBM Plex Mono',monospace;font-size:0.78rem;
+    color:var(--yellow);text-transform:uppercase;letter-spacing:0.1em;
+    border:1px solid var(--yellow);padding:6px 12px;margin-bottom:24px;
+  }
+  .eyebrow::before{content:"";width:7px;height:7px;background:var(--yellow);display:inline-block;}
+  .hero h1{
+    font-size:clamp(2.4rem,5.2vw,3.6rem);
+    font-weight:700;color:var(--paper);
+    margin-bottom:22px;
+  }
+  .hero h1 em{
+    font-style:normal;color:var(--yellow);
+  }
+  .hero p.lead{
+    font-size:1.08rem;color:var(--paper-dim);max-width:46ch;margin-bottom:32px;
+  }
+  .cta-row{display:flex;gap:16px;flex-wrap:wrap;}
+  .btn{
+    display:inline-block;padding:14px 26px;
+    font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:0.85rem;
+    text-transform:uppercase;letter-spacing:0.06em;text-decoration:none;
+    border:2px solid transparent;transition:transform .15s ease, background .2s;
+  }
+  .btn-primary{background:var(--yellow);color:var(--graphite);}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{border-color:var(--line);color:var(--paper);}
+  .btn-ghost:hover{border-color:var(--yellow);color:var(--yellow);}
+
+  /* TAG / SIGNATURE ELEMENT */
+  .tag-wrap{display:flex;justify-content:center;}
+  .tag{
+    background:var(--paper);color:var(--graphite);
+    width:290px;padding:26px 24px 22px;
+    position:relative;
+    box-shadow:0 24px 50px rgba(0,0,0,0.45);
+    transform:rotate(-3deg);
+    border:1px solid #c9c3b4;
+  }
+  .tag::before{
+    content:"";position:absolute;top:14px;left:50%;transform:translateX(-50%);
+    width:16px;height:16px;border-radius:50%;background:var(--graphite);
+    box-shadow:0 0 0 3px var(--paper), 0 0 0 4px #9a9382;
+  }
+  .tag-hole-line{
+    position:absolute;top:14px;left:50%;width:1px;height:120px;
+    background:repeating-linear-gradient(#9a9382 0 4px, transparent 4px 8px);
+    transform:translateX(-50%) rotate(0deg);opacity:0;
+  }
+  .tag-body{margin-top:34px;}
+  .tag-row{
+    display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;
+    font-size:0.7rem;text-transform:uppercase;letter-spacing:0.04em;
+    border-bottom:1px dashed #b9b2a0;padding:7px 0;color:#4a463c;
+  }
+  .tag-row b{color:var(--graphite);font-weight:600;}
+  .tag-stamp{
+    margin-top:16px;text-align:center;
+    font-family:'Oswald',sans-serif;font-weight:700;font-size:1.05rem;
+    color:var(--rust);border:3px solid var(--rust);
+    padding:8px 6px;transform:rotate(2deg);
+    letter-spacing:0.06em;
+  }
+
+  /* SECTION SHARED */
+  section{padding:88px 0;}
+  .section-label{
+    font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:var(--yellow);
+    text-transform:uppercase;letter-spacing:0.1em;margin-bottom:14px;
+  }
+  .section-title{
+    font-size:clamp(1.7rem,3.4vw,2.5rem);color:var(--paper);margin-bottom:20px;max-width:22ch;
+  }
+
+  /* PROBLEMA */
+  .problema{background:var(--steel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .problema-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:40px;}
+  @media(max-width:760px){.problema-grid{grid-template-columns:1fr;}}
+  .problema-card{
+    border:1px solid var(--line);padding:26px;background:rgba(0,0,0,0.15);
+  }
+  .problema-card .num{
+    font-family:'IBM Plex Mono',monospace;color:var(--yellow);font-size:0.8rem;margin-bottom:10px;display:block;
+  }
+  .problema-card h3{font-size:1.2rem;color:var(--paper);margin-bottom:10px;}
+  .problema-card p{color:var(--paper-dim);font-size:0.95rem;}
+
+  /* COME FUNZIONA */
+  .flow{margin-top:48px;display:flex;flex-direction:column;gap:0;}
+  .flow-step{
+    display:grid;grid-template-columns:90px 1fr;gap:24px;
+    padding:28px 0;border-top:1px solid var(--line);
+  }
+  .flow-step:last-child{border-bottom:1px solid var(--line);}
+  .flow-tag{
+    font-family:'IBM Plex Mono',monospace;color:var(--graphite);background:var(--yellow);
+    font-size:0.75rem;font-weight:600;height:34px;display:flex;align-items:center;justify-content:center;
+    align-self:start;
+  }
+  .flow-step h3{font-size:1.15rem;color:var(--paper);margin-bottom:6px;}
+  .flow-step p{color:var(--paper-dim);font-size:0.95rem;max-width:58ch;}
+
+  /* FIDUCIA */
+  .fiducia{background:var(--steel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .fiducia-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px;}
+  @media(max-width:820px){.fiducia-grid{grid-template-columns:1fr;}}
+  .fiducia-item{padding:22px 0;border-top:2px solid var(--yellow);}
+  .fiducia-item h3{font-size:1rem;color:var(--paper);margin-bottom:8px;}
+  .fiducia-item p{color:var(--paper-dim);font-size:0.9rem;}
+
+  /* CTA FINALE */
+  .cta-final{text-align:center;}
+  .cta-final .section-title{margin:0 auto 16px;}
+  .cta-final p.lead{color:var(--paper-dim);max-width:50ch;margin:0 auto 34px;}
+  .cta-row.center{justify-content:center;}
+
+  footer{
+    border-top:1px solid var(--line);padding:32px 0;
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+  }
+  footer .mono{font-size:0.78rem;color:var(--paper-dim);}
+
+  /* FORM */
+  .form-wrap{background:var(--steel);border:1px solid var(--line);padding:36px;margin-top:44px;}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
+  @media(max-width:640px){.form-grid{grid-template-columns:1fr;}}
+  .field{display:flex;flex-direction:column;gap:6px;}
+  .field.full{grid-column:1/-1;}
+  .field label{
+    font-family:'IBM Plex Mono',monospace;font-size:0.72rem;text-transform:uppercase;
+    letter-spacing:0.06em;color:var(--paper-dim);
+  }
+  .field input,.field select,.field textarea{
+    background:var(--graphite);border:1px solid var(--line);color:var(--paper);
+    padding:11px 12px;font-family:'Inter',sans-serif;font-size:0.95rem;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{
+    outline:none;border-color:var(--yellow);
+  }
+  .field textarea{resize:vertical;min-height:70px;}
+  .tipo-toggle{display:flex;gap:10px;margin-bottom:22px;}
+  .tipo-btn{
+    flex:1;padding:14px;text-align:center;border:1px solid var(--line);
+    font-family:'IBM Plex Mono',monospace;font-size:0.82rem;text-transform:uppercase;
+    letter-spacing:0.05em;cursor:pointer;background:transparent;color:var(--paper-dim);
+    transition:all .15s;
+  }
+  .tipo-btn.active{border-color:var(--yellow);color:var(--yellow);background:rgba(242,169,0,0.08);}
+  .form-msg{
+    margin-top:16px;padding:12px 14px;font-family:'IBM Plex Mono',monospace;font-size:0.85rem;
+    display:none;
+  }
+  .form-msg.ok{display:block;border:1px solid #4a7a4a;color:#8fd18f;}
+  .form-msg.err{display:block;border:1px solid var(--rust);color:#e8a08f;}
+  .form-msg.loading{display:block;border:1px solid var(--line);color:var(--paper-dim);}
+
+  /* BACHECA */
+  .bacheca-list{margin-top:36px;display:flex;flex-direction:column;gap:0;}
+  .bacheca-item{
+    display:grid;grid-template-columns:100px 1fr 90px;gap:18px;align-items:center;
+    padding:18px 0;border-top:1px solid var(--line);
+  }
+  .bacheca-item:last-child{border-bottom:1px solid var(--line);}
+  .bacheca-tag{
+    font-family:'IBM Plex Mono',monospace;font-size:0.68rem;font-weight:600;
+    text-transform:uppercase;padding:6px 8px;text-align:center;
+  }
+  .bacheca-tag.necessita{background:var(--rust);color:var(--paper);}
+  .bacheca-tag.disponibilita{background:var(--yellow);color:var(--graphite);}
+  .bacheca-item h4{font-size:1rem;color:var(--paper);margin-bottom:3px;text-transform:none;font-family:'Inter',sans-serif;font-weight:600;}
+  .bacheca-item p{font-size:0.85rem;color:var(--paper-dim);}
+  .bacheca-meta{font-family:'IBM Plex Mono',monospace;font-size:0.75rem;color:var(--paper-dim);text-align:right;}
+  .bacheca-empty{color:var(--paper-dim);font-size:0.9rem;padding:24px 0;border-top:1px solid var(--line);}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">Mano<span>Libera</span></div>
+    <ul class="nav-links">
+      <li><a href="#problema">Il problema</a></li>
+      <li><a href="#funziona">Come funziona</a></li>
+      <li><a href="#fiducia">Garanzie</a></li>
+      <li><a href="#contatti">Contatti</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Progetto pilota — Vicenza e provincia</div>
+      <h1>Quando un'azienda ha le <em>mani ferme</em>,<br>un'altra ha bisogno di <em>mani</em>.</h1>
+      <p class="lead">ManoLibera mette in contatto officine e aziende metalmeccaniche del territorio: chi ha personale fermo in un calo di lavoro lo presta a chi ha un picco da coprire. Nessuna assunzione, nessun contratto complicato: solo capacità condivisa tra chi già si conosce.</p>
+      <div class="cta-row">
+        <a href="#contatti" class="btn btn-primary">Proponi la tua azienda</a>
+        <a href="#funziona" class="btn btn-ghost">Come funziona</a>
+      </div>
+    </div>
+    <div class="tag-wrap">
+      <div class="tag">
+        <div class="tag-body">
+          <div class="tag-row"><span>Azienda</span><b>Officina Rossi Srl</b></div>
+          <div class="tag-row"><span>Reparto</span><b>Saldatura</b></div>
+          <div class="tag-row"><span>Disponibilità</span><b>2 saldatori</b></div>
+          <div class="tag-row"><span>Periodo</span><b>10 giorni</b></div>
+          <div class="tag-row"><span>Zona</span><b>Vicenza</b></div>
+          <div class="tag-stamp">Disponibile</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="problema" id="problema">
+  <div class="wrap">
+    <div class="section-label">Il problema</div>
+    <h2 class="section-title">In officina, i tempi morti costano quanto i ritardi di consegna.</h2>
+    <div class="problema-grid">
+      <div class="problema-card">
+        <span class="num">Caso A</span>
+        <h3>Mani ferme</h3>
+        <p>Un calo di commesse lascia saldatori e operai specializzati fermi in reparto. Il costo del personale resta, il fatturato no.</p>
+      </div>
+      <div class="problema-card">
+        <span class="num">Caso B</span>
+        <h3>Mani mancanti</h3>
+        <p>Una commessa urgente arriva e in reparto non c'è abbastanza gente per rispettare la consegna. Assumere per poche settimane non conviene a nessuno.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="funziona">
+  <div class="wrap">
+    <div class="section-label">Come funziona</div>
+    <h2 class="section-title">Un flusso semplice tra aziende che già si conoscono, o che ManoLibera mette in contatto.</h2>
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-tag">Segnala</div>
+        <div>
+          <h3>L'azienda segnala disponibilità o necessità</h3>
+          <p>Un titolare comunica a ManoLibera che ha personale fermo, oppure che gli serve manodopera per un periodo definito — reparto, competenza, durata.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-tag">Abbina</div>
+        <div>
+          <h3>ManoLibera trova il match nella rete locale</h3>
+          <p>Incrociamo le segnalazioni tra le officine della zona e proponiamo l'abbinamento più adatto per competenza, distanza e durata.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-tag">Accordo</div>
+        <div>
+          <h3>Le due aziende si accordano direttamente</h3>
+          <p>Condizioni, orari e compenso restano decisi tra le aziende coinvolte. ManoLibera fa da garante dell'incontro, non si sostituisce al contratto.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fiducia" id="fiducia">
+  <div class="wrap">
+    <div class="section-label">Garanzie</div>
+    <h2 class="section-title">Le domande che ogni titolare si fa prima di prestare la sua gente.</h2>
+    <div class="fiducia-grid">
+      <div class="fiducia-item">
+        <h3>Chi risponde in caso di infortunio?</h3>
+        <p>Ogni prestito viene inquadrato secondo le forme previste dalla normativa italiana sul distacco e la somministrazione di personale, non lasciato a un accordo informale.</p>
+      </div>
+      <div class="fiducia-item">
+        <h3>Sto prestando la mia gente a un concorrente?</h3>
+        <p>Gli abbinamenti tengono conto del settore e dell'area geografica: l'obiettivo è coprire un picco, non spostare competenze verso chi ti fa concorrenza diretta.</p>
+      </div>
+      <div class="fiducia-item">
+        <h3>E se poi il lavoratore preferisce l'altra azienda?</h3>
+        <p>Il prestito è a tempo determinato e resta un rapporto tra l'azienda di origine e il lavoratore. Non è un canale di reclutamento per l'azienda ospitante.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="registrati">
+  <div class="wrap">
+    <div class="section-label">Partecipa al pilota</div>
+    <h2 class="section-title">Registra la tua azienda e segnala una disponibilità o una necessità.</h2>
+
+    <div class="form-wrap">
+      <div class="tipo-toggle">
+        <button type="button" class="tipo-btn active" data-tipo="disponibilita" id="btnDisponibilita">Ho personale disponibile</button>
+        <button type="button" class="tipo-btn" data-tipo="necessita" id="btnNecessita">Mi serve personale</button>
+      </div>
+
+      <form id="signalForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="nome_azienda">Nome azienda</label>
+            <input type="text" id="nome_azienda" required>
+          </div>
+          <div class="field">
+            <label for="referente">Referente</label>
+            <input type="text" id="referente" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" required>
+          </div>
+          <div class="field">
+            <label for="telefono">Telefono (opzionale)</label>
+            <input type="tel" id="telefono">
+          </div>
+          <div class="field">
+            <label for="comune">Comune</label>
+            <input type="text" id="comune" placeholder="es. Vicenza" required>
+          </div>
+          <div class="field">
+            <label for="competenza">Competenza</label>
+            <input type="text" id="competenza" placeholder="es. saldatura, tornitura" required>
+          </div>
+          <div class="field">
+            <label for="quantita">Numero persone</label>
+            <input type="number" id="quantita" min="1" value="1" required>
+          </div>
+          <div class="field">
+            <label for="durata_giorni">Durata indicativa (giorni)</label>
+            <input type="number" id="durata_giorni" min="1" placeholder="es. 10">
+          </div>
+          <div class="field full">
+            <label for="note">Note (opzionale)</label>
+            <textarea id="note" placeholder="Turni, orari, dettagli utili per il match..."></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" id="submitBtn">Invia segnalazione</button>
+        <div class="form-msg" id="formMsg"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="fiducia" id="bacheca">
+  <div class="wrap">
+    <div class="section-label">Bacheca</div>
+    <h2 class="section-title">Segnalazioni aperte in questo momento.</h2>
+    <div class="bacheca-list" id="bachecaList">
+      <p class="bacheca-empty">Caricamento segnalazioni...</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-final" id="contatti">
+  <div class="wrap">
+    <div class="section-label">Contatti</div>
+    <h2 class="section-title">Portiamo ManoLibera nella tua officina.</h2>
+    <p class="lead">Stiamo selezionando le prime aziende della zona per partire con il progetto pilota. Bastano 10 minuti al telefono per capire se fa al caso vostro.</p>
+    <div class="cta-row center">
+      <a href="mailto:info@manolibera.it?subject=ManoLibera%20-%20Informazioni" class="btn btn-primary">Scrivici una mail</a>
+      <a href="#" class="btn btn-ghost">Chiamaci</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;width:100%;flex-wrap:wrap;gap:12px;">
+    <div class="logo" style="font-size:1rem;">Mano<span>Libera</span></div>
+    <div class="mono">Vicenza e provincia · Progetto pilota</div>
+  </div>
+</footer>
+
+<script>
+  // ⚠️ Da aggiornare con l'URL reale del backend una volta deployato su Railway
+  // es. "https://manolibera-backend-production.up.railway.app"
+  const API_BASE_URL = "https://TUO-BACKEND.up.railway.app";
+
+  let tipoSelezionato = "disponibilita";
+  const btnDisponibilita = document.getElementById("btnDisponibilita");
+  const btnNecessita = document.getElementById("btnNecessita");
+
+  function setTipo(tipo){
+    tipoSelezionato = tipo;
+    btnDisponibilita.classList.toggle("active", tipo === "disponibilita");
+    btnNecessita.classList.toggle("active", tipo === "necessita");
+  }
+  btnDisponibilita.addEventListener("click", () => setTipo("disponibilita"));
+  btnNecessita.addEventListener("click", () => setTipo("necessita"));
+
+  const form = document.getElementById("signalForm");
+  const formMsg = document.getElementById("formMsg");
+  const submitBtn = document.getElementById("submitBtn");
+
+  function showMsg(text, kind){
+    formMsg.textContent = text;
+    formMsg.className = "form-msg " + kind;
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    submitBtn.disabled = true;
+    showMsg("Invio in corso...", "loading");
+
+    const companyPayload = {
+      nome_azienda: document.getElementById("nome_azienda").value.trim(),
+      referente: document.getElementById("referente").value.trim(),
+      email: document.getElementById("email").value.trim(),
+      telefono: document.getElementById("telefono").value.trim(),
+      comune: document.getElementById("comune").value.trim(),
+    };
+
+    const signalPayloadBase = {
+      tipo: tipoSelezionato,
+      competenza: document.getElementById("competenza").value.trim(),
+      quantita: document.getElementById("quantita").value,
+      durata_giorni: document.getElementById("durata_giorni").value || null,
+      note: document.getElementById("note").value.trim(),
+    };
+
+    try {
+      const companyRes = await fetch(`${API_BASE_URL}/api/companies`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(companyPayload),
+      });
+      const companyData = await companyRes.json();
+      if (!companyRes.ok) throw new Error(companyData.error || "Errore nella registrazione azienda");
+
+      const signalRes = await fetch(`${API_BASE_URL}/api/signals`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...signalPayloadBase, company_id: companyData.id }),
+      });
+      const signalData = await signalRes.json();
+      if (!signalRes.ok) throw new Error(signalData.error || "Errore nell'invio della segnalazione");
+
+      showMsg("Segnalazione inviata. Ti ricontattiamo appena troviamo un abbinamento.", "ok");
+      form.reset();
+      setTipo("disponibilita");
+      loadBacheca();
+    } catch (err) {
+      showMsg("Errore: " + err.message, "err");
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+
+  async function loadBacheca(){
+    const list = document.getElementById("bachecaList");
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/signals?stato=aperto`);
+      const signals = await res.json();
+
+      if (!Array.isArray(signals) || signals.length === 0) {
+        list.innerHTML = '<p class="bacheca-empty">Nessuna segnalazione aperta al momento.</p>';
+        return;
+      }
+
+      list.innerHTML = signals.map(s => `
+        <div class="bacheca-item">
+          <span class="bacheca-tag ${s.tipo}">${s.tipo === "necessita" ? "Cercasi" : "Disponibile"}</span>
+          <div>
+            <h4>${s.competenza} — ${s.quantita} person${s.quantita === 1 ? "a" : "e"}</h4>
+            <p>${s.azienda ? s.azienda.comune : ""}${s.durata_giorni ? " · " + s.durata_giorni + " giorni" : ""}</p>
+          </div>
+          <span class="bacheca-meta">${new Date(s.created_at).toLocaleDateString("it-IT")}</span>
+        </div>
+      `).join("");
+    } catch (err) {
+      list.innerHTML = '<p class="bacheca-empty">Impossibile caricare la bacheca in questo momento.</p>';
+    }
+  }
+
+  loadBacheca();
+</script>
+</body>
+</html>
