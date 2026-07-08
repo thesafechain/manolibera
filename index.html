@@ -215,6 +215,10 @@
     outline:none;border-color:var(--yellow);
   }
   .field textarea{resize:vertical;min-height:70px;}
+  .field input[type="checkbox"]{
+    background:none;border:1px solid var(--line);padding:0;width:16px;height:16px;flex-shrink:0;
+    accent-color:var(--yellow);
+  }
   .tipo-toggle{display:flex;gap:10px;margin-bottom:22px;}
   .tipo-btn{
     flex:1;padding:14px;text-align:center;border:1px solid var(--line);
@@ -411,6 +415,20 @@
             <textarea id="note" placeholder="Turni, orari, dettagli utili per il match..."></textarea>
           </div>
         </div>
+
+        <!-- Honeypot anti-spam: invisibile per le persone, i bot lo compilano -->
+        <div style="position:absolute;left:-9999px;" aria-hidden="true">
+          <label for="sito_web">Sito web</label>
+          <input type="text" id="sito_web" name="sito_web" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="field full" style="flex-direction:row;align-items:flex-start;gap:10px;margin-bottom:18px;">
+          <input type="checkbox" id="consenso" required style="margin-top:4px;width:auto;">
+          <label for="consenso" style="text-transform:none;font-family:'Inter',sans-serif;font-size:0.85rem;letter-spacing:normal;color:var(--paper-dim);">
+            Acconsento al trattamento dei miei dati (email, telefono, nome referente) al solo scopo di essere ricontattato e messo in relazione con altre aziende della rete ManoLibera.
+          </label>
+        </div>
+
         <button type="submit" class="btn btn-primary" id="submitBtn">Invia segnalazione</button>
         <div class="form-msg" id="formMsg"></div>
       </form>
@@ -475,6 +493,12 @@
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
+
+    // Anti-spam: se il campo nascosto è compilato, è un bot. Blocchiamo senza dire nulla.
+    if (document.getElementById("sito_web").value.trim() !== "") {
+      return;
+    }
+
     submitBtn.disabled = true;
     showMsg("Invio in corso...", "loading");
 
